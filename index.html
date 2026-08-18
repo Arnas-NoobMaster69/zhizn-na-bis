@@ -911,7 +911,7 @@ footer::before{
 .cf-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cf-title{font-size:.85rem;font-weight:600;color:var(--cream);margin-bottom:4px;letter-spacing:.02em}
 .cf-desc{font-size:.78rem;color:var(--text-faint);line-height:1.55}
-.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:920px;margin:0 auto;scroll-margin-top:96px}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1080px;margin:0 auto;scroll-margin-top:96px;align-items:stretch}
 .club-card{
   background:
     linear-gradient(145deg,rgba(10,33,66,.88),rgba(6,20,38,.92)),
@@ -920,6 +920,14 @@ footer::before{
   padding:44px 40px;position:relative;
   backdrop-filter:blur(12px);
   box-shadow:0 24px 80px rgba(0,0,0,.26),0 0 44px rgba(255,224,138,.08);
+  display:flex;flex-direction:column;
+}
+.club-card-desc{font-size:.85rem;line-height:1.65;color:var(--text-muted);margin-bottom:22px}
+.club-quote{font-family:var(--light);font-style:italic;font-size:.95rem;color:rgba(255,224,138,.85);margin-bottom:22px;line-height:1.5}
+.club-perks{flex-grow:1}
+@media (max-width:640px){
+  .pricing-grid{gap:22px}
+  .club-card{padding:36px 26px}
 }
 .club-card::before{
   content:'';position:absolute;top:0;left:0;right:0;height:2px;
@@ -932,16 +940,17 @@ footer::before{
 }
 .club-price-block{margin-bottom:28px}
 .club-membership{
-  font-size:.68rem;
+  font-size:.72rem;
   font-weight:700;
-  letter-spacing:.28em;
+  letter-spacing:.08em;
   text-transform:uppercase;
   color:rgba(255,224,138,.66);
   margin-bottom:10px;
+  line-height:1.4;
 }
 .club-price{
   font-family:var(--sans);
-  font-size:2.8rem;
+  font-size:2.4rem;
   font-weight:800;
   color:var(--gold-bright);
   line-height:1;
@@ -950,7 +959,9 @@ footer::before{
   display:inline-flex;
   align-items:baseline;
   gap:8px;
+  flex-wrap:wrap;
 }
+.club-price-sub{font-size:1.1rem;font-weight:600;color:rgba(255,224,138,.7)}
 .club-period{font-size:.78rem;color:var(--text-faint);letter-spacing:.1em;margin-top:6px}
 .club-perks{list-style:none;margin-bottom:32px;display:flex;flex-direction:column;gap:12px}
 .club-perks li{display:flex;gap:12px;align-items:flex-start;font-size:.88rem;color:var(--text-muted)}
@@ -1453,43 +1464,92 @@ footer{
     <div class="pricing-grid" id="pricing">
       <div class="club-card pricing-card sr d1">
         <div class="club-price-block">
-          <div class="club-membership">Basic</div>
+          <div class="club-membership">Закрытый Telegram-канал</div>
           <div class="club-price"><span class="price-number">$60</span></div>
           <div class="club-period">подписка навсегда</div>
         </div>
+        <p class="club-card-desc">Закрытое пространство для тех, кто хочет глубже понимать себя и самостоятельно работать над качеством своей жизни.</p>
         <ul class="club-perks">
-          <li>Доступ в закрытый Telegram</li>
-          <li>Электронная версия книги</li>
-          <li>Подкасты и практики</li>
-          <li>Работа с подсознанием</li>
-          <li>Объяснение автором тем и техник из книги</li>
-          <li>Сопровождение</li>
-          <li>Разбор снов</li>
-          <li>Дополнительные материалы</li>
+          <li>Электронная версия книги «Жизнь на БИС»</li>
+          <li>Авторские материалы и практики</li>
+          <li>Видео и подкасты</li>
+          <li>Психологические разборы</li>
+          <li>Практики для самостоятельной работы</li>
+          <li>Материалы по отношениям, внутреннему состоянию, самореализации и личностному росту</li>
         </ul>
+        <p class="club-quote">«Ты уже всё знаешь. Ключ — в правильных вопросах».</p>
         <a href="https://t.me/tribute/app?startapp=sVrM" target="_blank" rel="noopener" class="btn btn-tg">
           <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          Войти в пространство
+          Получить доступ
         </a>
       </div>
 
-      <div class="club-card pricing-card pricing-card--premium sr d2">
-        <span class="pricing-badge">Индивидуально</span>
+      <div class="club-card pricing-card sr d2">
         <div class="club-price-block">
-          <div class="club-membership">Premium</div>
-          <div class="club-price"><span class="price-number">$600</span></div>
-          <div class="club-period">единоразово</div>
+          <div class="club-membership">Разовая консультация — диагностика</div>
+          <div class="club-price"><span class="price-number">25 000 ₸</span><span class="club-price-sub">/ $50</span></div>
+          <div class="club-period">одна встреча</div>
         </div>
+        <p class="club-card-desc">Одна индивидуальная встреча для глубокого разбора вашего запроса. Мы определим, что происходит сейчас, где может находиться источник проблемы и на чём необходимо сфокусировать дальнейшую работу.</p>
+        <p class="club-card-desc" style="margin-top:-10px">Подходит тем, кому необходимо:</p>
         <ul class="club-perks">
-          <li>Индивидуальные терапии — 2 месяца (8–10 сессий)</li>
-          <li>Работа с подсознанием</li>
-          <li>Поддержка между сессиями</li>
-          <li>Закрытое пространство «Психолог всегда рядом» включено</li>
-          <li>Сеанс гипноза — по желанию клиента</li>
+          <li>Разобраться в конкретной ситуации</li>
+          <li>Увидеть проблему с другой стороны</li>
+          <li>Определить возможные причины повторяющегося сценария</li>
+          <li>Понять, в каком направлении двигаться дальше</li>
         </ul>
-        <a href="https://t.me/tribute/app?startapp=sXtt" target="_blank" rel="noopener" class="btn btn-tg">
+        <p class="club-quote" style="color:var(--text-muted)">После встречи вы получите моё профессиональное видение вашей ситуации и рекомендации по дальнейшей работе.</p>
+        <a href="https://t.me/Zarlen_usa" target="_blank" rel="noopener" class="btn btn-tg">
           <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          Индивидуальная работа
+          Записаться на диагностику
+        </a>
+      </div>
+
+      <div class="club-card pricing-card pricing-card--premium sr d3">
+        <span class="pricing-badge">Глубинная работа</span>
+        <div class="club-price-block">
+          <div class="club-membership">Индивидуальная терапия</div>
+          <div class="club-price"><span class="price-number">$2,000</span></div>
+          <div class="club-period">программа · 2–3 месяца</div>
+        </div>
+        <p class="club-card-desc">Персональная терапевтическая работа, которая выстраивается вокруг вашего запроса, вашей истории и тех изменений, к которым вы хотите прийти. Мы работаем не только с внешним проявлением проблемы, но и с её более глубокими причинами, внутренними установками и повторяющимися жизненными сценариями.</p>
+        <ul class="club-perks">
+          <li>Глубокая диагностика вашего запроса</li>
+          <li>Индивидуальная терапия</li>
+          <li>Работа с внутренними установками и повторяющимися сценариями</li>
+          <li>Подбор методов и программы работы именно под ваш запрос</li>
+          <li>Гипнотерапия — когда она уместна</li>
+          <li>Корректировка программы в процессе работы</li>
+        </ul>
+        <p class="club-quote">Ваш запрос. Мой профессионализм. Наша совместная работа.</p>
+        <a href="https://t.me/Zarlen_usa" target="_blank" rel="noopener" class="btn btn-tg">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Начать индивидуальную работу
+        </a>
+      </div>
+
+      <div class="club-card pricing-card pricing-card--premium sr d4">
+        <span class="pricing-badge">Отбор участников</span>
+        <div class="club-price-block">
+          <div class="club-membership">VIP — индивидуальная программа</div>
+          <div class="club-price"><span class="price-number">$5,000</span></div>
+          <div class="club-period">масштабирование личности и бизнеса</div>
+        </div>
+        <p class="club-card-desc">VIP — следующий уровень индивидуальной работы для тех, кто уже готов не искать причины, а создавать, усиливать и масштабировать. Здесь мы работаем не с отдельной проблемой, а с вашей личностью, потенциалом, опытом и возможностями как с основой для перехода на новый масштаб.</p>
+        <ul class="club-perks">
+          <li>Масштабирование личности</li>
+          <li>Формирование надёжной внутренней точки опоры</li>
+          <li>Индивидуальная стратегия масштабирования</li>
+          <li>Раскрытие и усиление вашего профессионального потенциала</li>
+          <li>Масштабирование бизнеса, проекта или экспертности</li>
+          <li>Стратегия монетизации ваших знаний, опыта и возможностей</li>
+          <li>Выход на более крупный финансовый и профессиональный масштаб</li>
+          <li>Персональная корректировка стратегии в процессе работы</li>
+        </ul>
+        <p class="club-quote">VIP — это формат отбора. Я беру ограниченное количество клиентов, чьи цели и готовность соответствуют этому уровню работы. VIP-программу нельзя просто приобрести на сайте — первый шаг — подать заявку.</p>
+        <a href="https://t.me/Zarlen_usa" target="_blank" rel="noopener" class="btn btn-tg">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Подать заявку на VIP
         </a>
       </div>
     </div>
